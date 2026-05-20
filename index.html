@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elevate Hair + Barbering — Muscatine, IA</title>
+  <meta name="description" content="Elevate Hair + Barbering is Muscatine's home for hair, color, and barbering. Meet our team and book directly with your stylist.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --cream-bg: #FAF5EF;
+      --cream-soft: #FDFAF6;
+      --pink-soft: #F4DCD4;
+      --pink-medium: #E8BFB6;
+      --rose: #C97B7B;
+      --rose-deep: #B86A6A;
+      --gold: #C9A961;
+      --gold-deep: #A8884A;
+      --ink: #2C2520;
+      --ink-soft: #6B6259;
+      --border: #EBDFD2;
+      --shadow-sm: 0 2px 8px rgba(44, 37, 32, 0.05);
+      --shadow-md: 0 8px 24px rgba(44, 37, 32, 0.08);
+      --shadow-lg: 0 20px 50px rgba(44, 37, 32, 0.12);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+      background: var(--cream-bg);
+      color: var(--ink);
+      line-height: 1.55;
+      font-size: 17px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* === BUTTONS === */
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      background: var(--rose);
+      color: white;
+      text-decoration: none;
+      border-radius: 999px;
+      font-weight: 500;
+      font-size: 0.9375rem;
+      letter-spacing: -0.005em;
+      transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: var(--shadow-sm);
+    }
+    .btn:hover {
+      background: var(--rose-deep);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
+    }
+    .btn:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    /* === HERO === */
+    .hero {
+      background: radial-gradient(ellipse at top, var(--pink-soft) 0%, var(--cream-bg) 70%);
+      padding: 88px 0 64px;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: 2.5rem;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+    .hero h1 .accent {
+      color: var(--gold);
+      font-weight: 500;
+      padding: 0 0.05em;
+    }
+    .hero .tagline {
+      font-size: 1.0625rem;
+      color: var(--ink-soft);
+      margin-bottom: 20px;
+    }
+    .hero .address {
+      font-size: 0.8125rem;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-weight: 500;
+    }
+
+    /* === ABOUT === */
+    .about {
+      padding: 56px 0;
+      text-align: center;
+    }
+    .about p {
+      max-width: 620px;
+      margin: 0 auto;
+      color: var(--ink-soft);
+      line-height: 1.65;
+      font-size: 1.0625rem;
+    }
+
+    /* === TEAM === */
+    .team {
+      background: var(--cream-soft);
+      padding: 64px 0 80px;
+    }
+    .team-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .team-header h2 {
+      font-size: 1.875rem;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+    .team-header .eyebrow {
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--rose);
+      margin-bottom: 12px;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .stylist-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: box-shadow 0.25s ease, transform 0.25s ease;
+    }
+    .stylist-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--rose) 0%, var(--gold) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.875rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 20px rgba(201, 123, 123, 0.25);
+      user-select: none;
+    }
+
+    .stylist-card h3 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .stylist-card .title {
+      font-size: 0.75rem;
+      color: var(--rose);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 14px;
+    }
+    .stylist-card .services {
+      font-size: 0.9375rem;
+      color: var(--ink-soft);
+      line-height: 1.5;
+      margin-bottom: 24px;
+      flex-grow: 1;
+    }
+
+    /* === FOOTER === */
+    footer {
+      background: var(--ink);
+      color: rgba(255, 255, 255, 0.6);
+      text-align: center;
+      padding: 36px 24px 40px;
+      font-size: 0.875rem;
+      line-height: 1.8;
+    }
+    footer .line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px 16px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    footer .sep { opacity: 0.35; }
+    footer a {
+      color: rgba(255, 255, 255, 0.82);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+    footer a:hover { color: white; }
+    footer .credit {
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.4);
+      margin-top: 8px;
+    }
+
+    /* === TABLET (≥768px) === */
+    @media (min-width: 768px) {
+      body { font-size: 18px; }
+      .hero { padding: 128px 0 88px; }
+      .hero h1 { font-size: 3.75rem; }
+      .hero .tagline { font-size: 1.25rem; }
+      .about { padding: 72px 0; }
+      .team { padding: 96px 0 112px; }
+      .team-header h2 { font-size: 2.25rem; }
+      .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+    }
+
+    /* === DESKTOP (≥1024px) === */
+    @media (min-width: 1024px) {
+      .team-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <h1>Elevate Hair <span class="accent">+</span> Barbering</h1>
+      <p class="tagline">Muscatine's home for hair, color &amp; barbering</p>
+      <p class="address">208 W 2nd St · Muscatine, IA</p>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about">
+    <div class="container">
+      <p>Elevate Hair + Barbering brings together a talented team of independent stylists and barbers under one roof. Whether you're after a fresh color, a precision cut, or a clean fade, find your stylist below and book directly with them.</p>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="team">
+    <div class="container">
+      <div class="team-header">
+        <div class="eyebrow">Our Team</div>
+        <h2>Meet your stylist</h2>
+      </div>
+      <div class="team-grid">
+
+        <div class="stylist-card">
+          <div class="avatar" aria-hidden="true">VO</div>
+          <h3>Veronica Ochoa</h3>
+          <p class="title">Owner &amp; Color Specialist</p>
+          <p class="services">Cuts, color, balayage, highlights, treatments</p>
+          <a href="https://veronicaochoa1.glossgenius.com" class="btn">Book with Veronica</a>
+        </div>
+
+        <div class="stylist-card">
+          <div class="avatar" aria-hidden="true">LM</div>
+          <h3>Lethy Meza</h3>
+          <p class="title">Co-Owner &amp; Stylist</p>
+          <p class="services">Cuts, color, styling</p>
+          <a href="#" class="btn">Book with Lethy</a>
+        </div>
+
+        <div class="stylist-card">
+          <div class="avatar" aria-hidden="true">SN</div>
+          <h3>Stylist Name</h3>
+          <p class="title">Hair Stylist</p>
+          <p class="services">Cuts, color, blowouts</p>
+          <a href="#" class="btn">Book with Stylist</a>
+        </div>
+
+        <div class="stylist-card">
+          <div class="avatar" aria-hidden="true">SN</div>
+          <h3>Stylist Name</h3>
+          <p class="title">Hair Stylist</p>
+          <p class="services">Cuts, styling, treatments</p>
+          <a href="#" class="btn">Book with Stylist</a>
+        </div>
+
+        <div class="stylist-card">
+          <div class="avatar" aria-hidden="true">BN</div>
+          <h3>Barber Name</h3>
+          <p class="title">Barber</p>
+          <p class="services">Cuts, fades, beard trims</p>
+          <a href="#" class="btn">Book with Barber</a>
+        </div>
+
+        <div class="stylist-card">
+          <div class="avatar" aria-hidden="true">BN</div>
+          <h3>Barber Name</h3>
+          <p class="title">Barber</p>
+          <p class="services">Cuts, fades, hot towel shaves</p>
+          <a href="#" class="btn">Book with Barber</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="line">
+      <span>208 W 2nd St, Muscatine, IA</span>
+      <span class="sep">·</span>
+      <a href="tel:+15632999256">563-299-9256</a>
+      <span class="sep">·</span>
+      <a href="https://instagram.com/elevate.hair.barbering" target="_blank" rel="noopener">@elevate.hair.barbering</a>
+    </div>
+    <div class="credit">Site by Alex Benskin</div>
+  </footer>
+
+</body>
+</html>
